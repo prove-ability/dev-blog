@@ -26,11 +26,13 @@ try{
  writeFileSync(futurePath,fixture('published').replace('verification-fixture','verification-future').replace('2020-01-01','2099-01-01').replace('tags: []','tags: []\nseries:\n  id: youthfinlab-branding\n  order: 99'));
  writeFileSync(path,fixture('draft').replace('tags: []','tags: []\nkind: project\nseries:\n  id: youthfinlab-branding\n  order: 98'));build();
  assertExcluded('verification-fixture');assertExcluded('verification-future');
- assertNextEpisode('blog-url-recovery');
+ assertNextEpisode('blog-url-recovery', 'homepage-monorepo-migration');
+ assertNextEpisode('homepage-monorepo-migration');
  assert.ok(!readFileSync('dist/index.html','utf8').includes('Verification fixture'),'Draft listed');
  writeFileSync(path,fixture('published').replace('tags: []','tags: []\nkind: project\nseries:\n  id: youthfinlab-branding\n  order: 98\nfeatured: true\nevidence:\n  problem: Fixture problem\n  ownership: Fixture human contribution\n  decisions: Fixture design decision\n  validation: Fixture verified result\n  limitations: Fixture limitation\n  aiUse: Fixture AI scope\n  links:\n    - label: Fixture source\n      url: https://example.com/evidence'));build(true);
  const article=readFileSync('dist/posts/verification-fixture/index.html','utf8');
- assertNextEpisode('blog-url-recovery', 'verification-fixture');
+ assertNextEpisode('blog-url-recovery', 'homepage-monorepo-migration');
+ assertNextEpisode('homepage-monorepo-migration', 'verification-fixture');
  assertNextEpisode('verification-fixture');
  assert.ok(article.includes('Fixture article body.'));
  assert.ok(article.includes('유스핀랩 브랜딩과 운영을 만들어가는 기록'));
@@ -61,7 +63,10 @@ assert.ok(home.includes('<title>개발의 기록</title>'),'Homepage title dupli
 assert.ok(home.includes('AI로 정리하고'));
 assert.ok(home.includes('href="/series/youthfinlab-branding/"'),'Homepage has no series entry point');
 assert.ok(home.includes('유스핀랩 브랜딩과 운영을 만들어가는 기록 · 1편'),'Post listing has no series order');
-assert.ok(home.includes('발행된 글 3편'),'Series count includes unpublished posts or omits published posts');
+assert.ok(home.includes('발행된 글 4편'),'Series count includes unpublished posts or omits published posts');
+assert.ok(home.includes('/posts/homepage-monorepo-migration/'),'Published fourth episode missing from homepage');
+assertNextEpisode('blog-url-recovery', 'homepage-monorepo-migration');
+assertNextEpisode('homepage-monorepo-migration');
 assert.ok(home.includes('/posts/blog-url-recovery/'),'Published third episode missing from homepage');
 assert.ok(home.includes('/posts/homepage-brand-alignment/'),'Published second episode missing from homepage');
 assert.ok(!home.includes('대표 프로젝트'),'Empty homepage shows fake featured projects');

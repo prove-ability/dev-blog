@@ -29,9 +29,13 @@ series:
 
 ## 전체 흐름은 이렇게 나눴다
 
-![Make 정기 실행에서 계획 중복 확인, AI 원고·카드 제작, 사람의 검토와 Buffer 예약으로 이어지는 흐름. 반려는 검토로, 렌더링 실패는 이미지 제작으로 돌아간다.](/images/instagram-automation/pipeline.svg)
+모바일에서도 읽을 수 있도록 당시 전체 흐름을 두 단계로 나눴다.
 
-*자동으로 제작하되, 노란색 검토 단계에서 사람의 판단을 거친다. [Mermaid 원본](/images/instagram-automation/pipeline.mmd)을 함께 남겼다.*
+![1단계. 정기 실행 후 이미 처리한 계획은 생략하고, 새 계획은 학부모·교사용 원고를 생성해 먼저 저장한다.](/images/instagram-automation/pipeline-generation.svg)
+
+![2단계. 카드를 제작해 사람이 검토한다. 렌더링 실패는 원고를 보존하고 이미지만 재시도하며, 반려는 수정 후 검토로 돌아가고 승인하면 Buffer 예약 결과를 확인한다.](/images/instagram-automation/pipeline-review.svg)
+
+*자동으로 제작하되, 노란색 검토 단계에서 사람의 판단을 거친다. [기존 전체 그림](/images/instagram-automation/pipeline.svg)과 [Mermaid 원본](/images/instagram-automation/pipeline.mmd)을 함께 남겼다. 나눠 그린 원본도 [생성](/images/instagram-automation/pipeline-generation.mmd)·[제작과 검토](/images/instagram-automation/pipeline-review.mmd)로 보관했다.*
 
 시작점은 Make다. 한국시간 월·수·금 오전 9시에 실행하도록 설정했다. 먼저 서버에서 날짜·학교급·주제가 정해진 제작 계획을 가져온 뒤, 원고 생성을 요청한다. 원고뿐 아니라 날짜와 주제 편성까지 AI에게 맡기면 결과가 일관되지 않아 이 부분은 코드로 정했다.
 
@@ -73,9 +77,11 @@ Buffer에 예약을 요청했는데 응답이 오지 않으면 어떻게 해야 
 
 응답을 받은 경우에도 대상 채널, 예약 시각, 캡션, 이미지 수와 예약 상태를 대조한다. 요청에 답이 왔다는 것과 원하는 예약이 만들어졌다는 것은 따로 확인해야 했다.
 
-![Buffer 응답의 명확한 거절은 검토 대기로, 결과 불명이나 값 불일치는 확인 필요로, 모든 예약 정보가 일치하면 예약 완료로 분기한다.](/images/instagram-automation/scheduling.svg)
+![예약 응답 판단. 명확한 거절이면 검토 대기로 돌아가고, 시간 초과나 결과 불명이면 재생성하지 않는다. 예약 응답이 오면 일치 여부를 확인한다.](/images/instagram-automation/scheduling-response.svg)
 
-*예약 완료와 실제 게시 완료는 구분한다. 불확실한 요청을 다시 생성하지 않는 것이 핵심이다. [Mermaid 원본](/images/instagram-automation/scheduling.mmd)*
+![예약 정보 검증. 채널·시간·내용·이미지·상태가 모두 일치해야 예약 완료이며, 불일치나 결과 불명은 읽기 전용 조회 또는 Buffer에서 확인한다. 실제 게시 여부는 별도로 확인한다.](/images/instagram-automation/scheduling-verification.svg)
+
+*예약 완료와 실제 게시 완료는 구분한다. 불확실한 요청을 다시 생성하지 않는 것이 핵심이다. [기존 전체 그림](/images/instagram-automation/scheduling.svg)·[Mermaid 원본](/images/instagram-automation/scheduling.mmd), 나눠 그린 [응답 판단](/images/instagram-automation/scheduling-response.mmd)·[정보 검증](/images/instagram-automation/scheduling-verification.mmd)*
 
 ## 반려 의견도 다음 제작의 입력이 됐다
 

@@ -3,7 +3,7 @@ title: '홈페이지를 모노레포로 옮기면서, 바뀌지 않아야 할 �
 description: 'Next.js 16·Tailwind CSS 4로 올리면서 기존 화면과 블로그 주소, 문의 전달 흐름을 지킨 과정. 눈에 보이는 여백 차이부터 새 글 추가를 막던 이관 검사까지 확인했다.'
 postId: homepage-monorepo-migration
 date: 2026-11-29
-status: draft
+status: published
 tags: [브랜딩, 모노레포, Next.js, Tailwind CSS, 운영, AI]
 kind: note
 series:

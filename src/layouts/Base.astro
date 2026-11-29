@@ -45,6 +45,11 @@ const base = import.meta.env.BASE_URL;
   </body>
 </html>
 <style is:global>
+  article h1, article h2, article h3 { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+  article .image-original { display: block; width: 100%; max-width: 100%; margin-block: 24px; color: var(--accent); }
+  article .image-original img { display: block; cursor: zoom-in; }
+  article .image-original-label { display: block; padding-block: 10px; min-height: 44px; font-size: .875rem; }
+  article .image-diagram img { background: #fff; border: 1px solid #d4ded9; border-radius: 6px; }
   :root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#252b34;background:#f8f7f3;line-height:1.8;color-scheme:light dark;--muted:#646c77;--line:#deded7;--accent:#196d60;--panel:#eeeee7}
   *{box-sizing:border-box}body{margin:0}a{color:inherit;text-underline-offset:5px}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:5px;border-radius:3px}
   header,main,footer{max-width:1040px;margin:auto;padding:32px}header{display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line)}

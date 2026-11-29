@@ -1,0 +1,11 @@
+flowchart TD
+ A[고정 새싹·템플릿<br/>카드 PNG 4장 제작] --> B[검토 대기<br/>Slack 알림]
+ A -. 렌더링 실패 .-> R[원고 보존<br/>이미지 재시도]
+ R --> A
+ B --> C{사람의 검토}
+ C -->|수정·반려| D[피드백 기록·수정]
+ D --> B
+ C -->|승인| E[Buffer 예약 요청]
+ E --> F[예약 결과 확인]
+ classDef human fill:#fff1cf,stroke:#b58522,color:#40300a
+ class C,D human

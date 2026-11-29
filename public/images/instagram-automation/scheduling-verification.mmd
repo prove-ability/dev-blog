@@ -1,0 +1,9 @@
+flowchart TD
+ A[예약 응답 수신] --> B{채널·시간·내용<br/>이미지·상태 일치?}
+ B -->|예| C[예약 완료<br/>Slack 알림]
+ C --> D[실제 게시 여부<br/>별도 확인]
+ B -->|불일치| E[예약 확인 필요<br/>자동 재생성 금지]
+ F[시간 초과·결과 불명] --> E
+ E --> G[읽기 전용 상태 조회<br/>또는 Buffer에서 확인]
+ classDef attention fill:#fff1cf,stroke:#b58522,color:#40300a
+ class E,G attention

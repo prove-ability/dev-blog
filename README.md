@@ -62,7 +62,7 @@ pnpm verify
 ## 댓글과 운영
 
 - Astro 정적 사이트를 GitHub Pages에 배포하고 Cloudflare Worker에서 공개합니다.
-- 공개 주소는 [blog.proveailab.dev](https://blog.proveailab.dev/)입니다. 이전 주소인 `blog.ccoshong.top`은 같은 경로와 쿼리 문자열을 유지해 새 주소로 연결합니다.
+- 공개 주소는 [blog.proveailab.dev](https://blog.proveailab.dev/)입니다. 기존 링크로 접속해도 경로와 쿼리 문자열을 유지한 채 새 주소로 이동합니다.
 - 기본 사이트 주소는 `public/CNAME`에서 읽습니다. 다른 환경에서 빌드할 때는 `SITE_URL`로 지정할 수 있습니다.
 - Giscus를 `prove-ability/dev-blog` 하나에 설치하고 Discussions의 Announcements 카테고리를 연결했습니다.
 - 댓글은 GitHub 로그인으로 작성하며 공개 Discussions에 저장됩니다.

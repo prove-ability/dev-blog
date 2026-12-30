@@ -4,10 +4,10 @@
 
 아이디어 정리부터 설계·구현·디버깅·검증까지 AI와 함께 작업합니다. 개발 과정의 기록과 검증 결과를 바탕으로 AI가 콘텐츠 초안을 정리하고, 작성자인 제가 사실관계와 공개 범위를 확인한 뒤 발행합니다.
 
-- [블로그](https://blog.ccoshong.top/)
-- [소개와 작성 원칙](https://blog.ccoshong.top/about/)
-- [프로젝트 기록](https://blog.ccoshong.top/projects/)
-- [RSS](https://blog.ccoshong.top/rss.xml)
+- [블로그](https://blog.proveailab.dev/)
+- [소개와 작성 원칙](https://blog.proveailab.dev/about/)
+- [프로젝트 기록](https://blog.proveailab.dev/projects/)
+- [RSS](https://blog.proveailab.dev/rss.xml)
 
 ## 콘텐츠 작성 원칙
 
@@ -35,7 +35,7 @@
 4. PR 댓글로 수정 의견을 남기고 반영한 다음 `pnpm verify`를 실행합니다.
 5. 작성자의 명시적 발행 승인 이후에만 `status: published`로 바꿉니다.
 6. 작성자가 PR을 병합하거나, 명시적으로 병합을 요청합니다.
-7. main 변경 후 GitHub Actions가 검사·빌드·배포합니다. 실제 사이트를 확인해야 발행 완료입니다.
+7. main 변경 후 GitHub Actions가 검사·빌드·배포합니다. `Check public blog`가 배포 성공 후 공개 페이지를 빌드 결과와 대조합니다.
 
 **이 저장소는 공개입니다. 미발행 원고와 PR도 누구나 읽을 수 있습니다.** `draft`는 블로그·RSS·사이트맵에서만 제외합니다. 기밀 초안은 별도 비공개 공간에서 검토해야 합니다.
 
@@ -53,14 +53,17 @@ pnpm dev
 pnpm verify
 ```
 
+`pnpm verify` 후 `node scripts/check-live.mjs`로 공개 홈, RSS, 사이트맵, 최신 글과 대표 이미지를 검사합니다. Cloudflare 반영을 기다리려면 `--wait`를 붙입니다. 이 검사는 기본 운영 주소를 대상으로 합니다.
+
 글은 `src/content/posts/`에 둡니다. `postId`는 URL·댓글·RSS의 영구 식별자이므로 발행 후 바꾸지 않습니다. 이미지는 `public/images/`에 원본과 함께 보관합니다. 글의 필수 필드는 title, description, postId, date, status, tags입니다. status 기본값은 draft입니다.
 
 홈·글·RSS·사이트맵은 같은 공개 여부 필터를 사용합니다. 배포 빌드 전 콘텐츠 캐시를 비워 삭제한 마지막 글이 캐시에 남는 것을 방지합니다. 테스트는 초안·미래 날짜 글의 공개 제외, RSS XML 이스케이프, 본문과 댓글 ID, 삭제 글 제거를 검사합니다.
 
 ## 댓글과 운영
 
-- Astro 정적 사이트 / GitHub Pages 호스팅 / Cloudflare DNS
-- 주소: https://blog.ccoshong.top/
+- Astro 정적 사이트를 GitHub Pages에 배포하고 Cloudflare Worker에서 공개합니다.
+- 공개 주소는 [blog.proveailab.dev](https://blog.proveailab.dev/)입니다. 이전 주소인 `blog.ccoshong.top`은 같은 경로와 쿼리 문자열을 유지해 새 주소로 연결합니다.
+- 기본 사이트 주소는 `public/CNAME`에서 읽습니다. 다른 환경에서 빌드할 때는 `SITE_URL`로 지정할 수 있습니다.
 - Giscus를 `prove-ability/dev-blog` 하나에 설치하고 Discussions의 Announcements 카테고리를 연결했습니다.
 - 댓글은 GitHub 로그인으로 작성하며 공개 Discussions에 저장됩니다.
 - 공개 ID는 `src/config.ts`에 있고 API 키가 아닙니다. 댓글은 영구 postId에 연결됩니다.

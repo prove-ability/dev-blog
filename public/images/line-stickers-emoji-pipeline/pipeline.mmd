@@ -1,0 +1,18 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 330
+---
+flowchart TD
+    accTitle: 라인 스티커와 이모지 제작 과정
+    accDescr: 시리즈마다 16포즈를 세 가지 스티커 세트로 만들고 모찌 유령은 이모지로도 제작했다. 직접 검수하고 심사를 요청한 뒤 승인된 세트만 판매를 시작했다.
+    A["기준 시트 4포즈 확정"] --> B["같은 캐릭터로 12포즈 추가"]
+    B --> C["시트 분할과 배경 제거<br/>흰색 외곽선 추가"]
+    C --> D["BIG 스티커<br/>각 3세트"]
+    C --> E["유령 이모지<br/>16종 + 16종"]
+    D --> F["규격 자동 검사<br/>라이트·다크 배경 직접 확인"]
+    E --> F
+    F --> G["ZIP 등록과 AI 사용 신고<br/>한도에 맞춰 심사 요청"]
+    G --> H["승인 후 판매 시작 결정"]
+    classDef review fill:#fff8e6,stroke:#a67318,color:#623e00
+    class F,H review

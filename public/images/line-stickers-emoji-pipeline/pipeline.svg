@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 460 820" style="max-width: 460px; background-color: white;" role="img" aria-label="무텍스트 원화 생성부터 다국어 BIG 스티커와 이모지 32종 변환, 검수, 등록까지의 흐름">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#52645d"/>
+    </marker>
+    <style>
+      .box { fill: #eef5f2; stroke: #25775b; stroke-width: 1.4; rx: 6; ry: 6; }
+      .review { fill: #fff8e6; stroke: #b88418; stroke-width: 1.4; rx: 6; ry: 6; }
+      .title { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 16px; font-weight: 700; fill: #173e30; text-anchor: middle; }
+      .sub { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #355449; text-anchor: middle; }
+      .review-title { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 16px; font-weight: 700; fill: #6b4b08; text-anchor: middle; }
+      .review-sub { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #7c5c19; text-anchor: middle; }
+      .line { stroke: #52645d; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <!-- Node A -->
+  <rect class="box" x="75" y="18" width="310" height="68"/>
+  <text class="title" x="230" y="47">1. 기준 시트 생성</text>
+  <text class="sub" x="230" y="70">2x2 무텍스트 원화 4포즈 확정</text>
+  <path class="line" d="M 230 86 L 230 116"/>
+
+  <!-- Node B -->
+  <rect class="box" x="75" y="118" width="310" height="68"/>
+  <text class="title" x="230" y="147">2. 레퍼런스 고정 생성</text>
+  <text class="sub" x="230" y="170">나머지 3개 시트 병렬 생성 · 총 16포즈</text>
+  <path class="line" d="M 230 186 L 230 216"/>
+
+  <!-- Node C -->
+  <rect class="box" x="75" y="218" width="310" height="68"/>
+  <text class="title" x="230" y="247">3. 자동 분할과 배경 제거</text>
+  <text class="sub" x="230" y="270">최소 간섭 분할 · 외곽 BFS 투명화 · 잡티 제거</text>
+  <path class="line" d="M 230 286 L 230 316"/>
+
+  <!-- Node D -->
+  <rect class="box" x="75" y="318" width="310" height="68"/>
+  <text class="title" x="230" y="347">4. 공통 컷아웃 완성</text>
+  <text class="sub" x="230" y="370">다크모드용 흰색 외곽선(다이컷) 적용</text>
+
+  <!-- Branch to E & F -->
+  <path class="line" d="M 160 386 L 160 410 L 118 410 L 118 434"/>
+  <path class="line" d="M 300 386 L 300 410 L 342 410 L 342 434"/>
+
+  <!-- Node E -->
+  <rect class="box" x="18" y="436" width="200" height="84"/>
+  <text class="title" x="118" y="466">5A. BIG 스티커 3종</text>
+  <text class="sub" x="118" y="489">396x660 · SVG 자막 합성</text>
+  <text class="sub" x="118" y="508">일본어 · 대만 번체 · 무텍스트</text>
+
+  <!-- Node F -->
+  <rect class="box" x="242" y="436" width="200" height="84"/>
+  <text class="title" x="342" y="466">5B. LINE 이모지 32종</text>
+  <text class="sub" x="342" y="489">180x180 무여백 리사이즈</text>
+  <text class="sub" x="342" y="508">기존 16종 + 신규 16종</text>
+
+  <!-- Merge to G -->
+  <path class="line" d="M 118 520 L 118 548 L 200 548 L 200 572"/>
+  <path class="line" d="M 342 520 L 342 548 L 260 548 L 260 572"/>
+
+  <!-- Node G (Human QA) -->
+  <rect class="review" x="55" y="574" width="350" height="82"/>
+  <text class="review-title" x="230" y="605">6. 자동 규격 검증 및 QA 시트 육안 검수</text>
+  <text class="review-sub" x="230" y="628">라이트·다크 배경 확인 · 폰트 누락·경계 보정</text>
+  <text class="review-sub" x="230" y="646">제출용 ZIP 생성</text>
+  <path class="line" d="M 230 656 L 230 694"/>
+
+  <!-- Node H -->
+  <rect class="review" x="55" y="696" width="350" height="96"/>
+  <text class="review-title" x="230" y="726">7. LINE Creators Market 등록과 심사 요청</text>
+  <text class="review-sub" x="230" y="749">AI 사용 신고 체크 · 일일 한도(스티커 3건/일) 분리 제출</text>
+  <text class="review-sub" x="230" y="771">승인 확인 후 작성자 결정으로 판매 시작(Release)</text>
+</svg>
